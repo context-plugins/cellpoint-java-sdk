@@ -14,7 +14,7 @@ The following parameters are configurable for the API Client:
 The API client can be initialized as follows:
 
 ```java
-import app.cellpoint.us.api.payments.CellPointApiClient;
+import app.cellpoint.us.api.payments.CellpointClient;
 import app.cellpoint.us.api.payments.Environment;
 import app.cellpoint.us.api.payments.authentication.CpdIssuedJwtModel;
 import app.cellpoint.us.api.payments.authentication.MerchantIssuedJwtModel;
@@ -28,7 +28,7 @@ import org.slf4j.event.Level;
 
 public class Program {
     public static void main(String[] args) {
-        CellPointApiClient client = new CellPointApiClient.Builder()
+        CellpointClient client = new CellpointClient.Builder()
             .loggingConfig(builder -> builder
                     .level(Level.DEBUG)
                     .requestConfig(logConfigBuilder -> logConfigBuilder.body(true))

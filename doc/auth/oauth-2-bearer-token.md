@@ -22,12 +22,12 @@ Documentation for accessing and setting credentials for merchantIssuedJWT.
 You must provide credentials in the client as shown in the following code snippet.
 
 ```java
-import app.cellpoint.us.api.payments.CellPointApiClient;
+import app.cellpoint.us.api.payments.CellpointClient;
 import app.cellpoint.us.api.payments.authentication.MerchantIssuedJwtModel;
 
 public class Program {
     public static void main(String[] args) {
-        CellPointApiClient client = new CellPointApiClient.Builder()
+        CellpointClient client = new CellpointClient.Builder()
             .merchantIssuedJwtCredentials(new MerchantIssuedJwtModel.Builder(
                     "AccessToken"
                 )

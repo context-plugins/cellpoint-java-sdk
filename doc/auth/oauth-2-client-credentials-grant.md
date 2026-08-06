@@ -28,7 +28,7 @@ Documentation for accessing and setting credentials for cpdIssuedJWT.
 You must initialize the client with *OAuth 2.0 Client Credentials Grant* credentials as shown in the following code snippet. This will fetch the OAuth token automatically when any of the endpoints, requiring *OAuth 2.0 Client Credentials Grant* authentication, are called.
 
 ```java
-import app.cellpoint.us.api.payments.CellPointApiClient;
+import app.cellpoint.us.api.payments.CellpointClient;
 import app.cellpoint.us.api.payments.authentication.CpdIssuedJwtModel;
 import app.cellpoint.us.api.payments.exceptions.ApiException;
 import app.cellpoint.us.api.payments.models.OauthScopeCpdIssuedJwt;
@@ -38,7 +38,7 @@ import java.util.Arrays;
 
 public class Program {
     public static void main(String[] args) {
-        CellPointApiClient client = new CellPointApiClient.Builder()
+        CellpointClient client = new CellpointClient.Builder()
             .cpdIssuedJwtCredentials(new CpdIssuedJwtModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret"
@@ -103,7 +103,7 @@ Scopes enable your application to only request access to the resources it needs 
 Whenever the OAuth Token gets updated, the provided callback implementation will be executed. For instance, you may use it to store your access token whenever it gets updated.
 
 ```java
-import app.cellpoint.us.api.payments.CellPointApiClient;
+import app.cellpoint.us.api.payments.CellpointClient;
 import app.cellpoint.us.api.payments.exceptions.ApiException;
 import app.cellpoint.us.api.payments.models.OauthScopeCpdIssuedJwt;
 import app.cellpoint.us.api.payments.models.OauthToken;
@@ -112,7 +112,7 @@ import java.util.Arrays;
 
 public class Program {
     public static void main(String[] args) {
-        CellPointApiClient client = new CellPointApiClient.Builder()
+        CellpointClient client = new CellpointClient.Builder()
             .cpdIssuedJwtCredentials(new CpdIssuedJwtModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret"
@@ -137,7 +137,7 @@ public class Program {
 To authorize a client using a stored access token, set up the `oauthTokenProvider` in `CpdIssuedJwtModel` builder along with the other auth parameters before creating the client:
 
 ```java
-import app.cellpoint.us.api.payments.CellPointApiClient;
+import app.cellpoint.us.api.payments.CellpointClient;
 import app.cellpoint.us.api.payments.exceptions.ApiException;
 import app.cellpoint.us.api.payments.models.OauthScopeCpdIssuedJwt;
 import app.cellpoint.us.api.payments.models.OauthToken;
@@ -146,7 +146,7 @@ import java.util.Arrays;
 
 public class Program {
     public static void main(String[] args) {
-        CellPointApiClient client = new CellPointApiClient.Builder()
+        CellpointClient client = new CellpointClient.Builder()
             .cpdIssuedJwtCredentials(new CpdIssuedJwtModel.Builder(
                     "OAuthClientId",
                     "OAuthClientSecret"

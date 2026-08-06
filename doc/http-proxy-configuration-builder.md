@@ -24,10 +24,10 @@ To configure the SDK to use a proxy server, initialize the proxy configuration d
 ## Usage Example
 
 ```java
-import app.cellpoint.us.api.payments.CellPointApiClient;
+import app.cellpoint.us.api.payments.CellpointClient;
 import app.cellpoint.us.api.payments.http.client.HttpProxyConfiguration;
 
-CellPointApiClient client = new CellPointApiClient.Builder()
+CellpointClient client = new CellpointClient.Builder()
   .httpClientConfig(configBuilder -> configBuilder
       .proxyConfig(new HttpProxyConfiguration.Builder("http://localhost",
           8080).auth("username", "password")))
